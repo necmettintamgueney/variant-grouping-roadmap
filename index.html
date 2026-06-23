@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Variant Grouping — Roadmap Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dh-red: #D61F26;
+  --dh-red-2: #B01920;
+  --red-tint: #FEF2F2;
+  --red-edge: #FECACA;
+  --green: #16A34A;
+  --green-2: #15803D;
+  --green-tint: #F0FDF4;
+  --green-edge: #BBF7D0;
+  --amber: #D97706;
+  --amber-2: #B45309;
+  --amber-tint: #FFFBEB;
+  --amber-edge: #FDE68A;
+  --purple: #7C3AED;
+  --purple-2: #6D28D9;
+  --blue: #2563EB;
+  --blue-2: #1D4ED8;
+  --blue-tint: #EFF6FF;
+  --blue-edge: #BFDBFE;
+  --ink: #1A1A2E;
+  --ink-soft: #3B3B5A;
+  --ink-mute: #6B6B8D;
+  --ink-faint: #A0A0BC;
+  --surface: #FFFFFF;
+  --surface-2: #F8F8FC;
+  --surface-3: #F1F1F7;
+  --bg: #F5F4F0;
+  --border: #E8E8F0;
+  --border-strong: #CACAD8;
+  --shadow-1: 0 1px 3px rgba(26,26,46,.08), 0 1px 2px rgba(26,26,46,.04);
+  --shadow-2: 0 4px 12px rgba(26,26,46,.12), 0 2px 4px rgba(26,26,46,.06);
+  --radius: 8px;
+  --radius-lg: 12px;
+  --font: 'Outfit', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --ease-out: cubic-bezier(.16,1,.3,1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--ink); min-height: 100vh; }
+
+/* HEADER */
+.header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; }
+.header-left { display: flex; align-items: center; gap: 18px; }
+.hdr-div { width: 1px; height: 26px; background: var(--border-strong); }
+.hdr-title { font-size: 18px; font-weight: 700; color: var(--ink); }
+.hdr-sub { font-size: 14px; color: var(--ink-mute); margin-top: 1px; }
+.confidential { font-size: 12px; font-weight: 600; color: var(--ink-faint); letter-spacing: .06em; text-transform: uppercase; }
+
+/* TOGGLE */
+.stage-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 32px; display: flex; align-items: center; gap: 10px; }
+.bar-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-faint); }
+.toggle-pill { display: flex; background: var(--surface-3); border-radius: 9px; padding: 3px; gap: 2px; }
+.toggle-btn { padding: 7px 24px; border-radius: 7px; border: none; background: transparent; font-family: var(--font); font-size: 15px; font-weight: 600; color: var(--ink-mute); cursor: pointer; transition: all 120ms; }
+.toggle-btn.active { background: var(--surface); color: var(--dh-red); box-shadow: var(--shadow-1); }
+#btn-vision { color: var(--purple); }
+#btn-vision.active { color: var(--purple); }
+
+/* LAYOUT */
+.workspace { display: grid; grid-template-columns: 1fr 360px; gap: 24px; padding: 24px 32px; max-width: 1380px; margin: 0 auto; align-items: start; }
+.left-panel { display: flex; flex-direction: column; gap: 18px; }
+
+/* METRICS */
+.metrics-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.metric-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-1); transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+.metric-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.metric-label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-mute); margin-bottom: 10px; }
+.metric-value { font-size: 30px; font-weight: 800; color: var(--ink); font-family: var(--mono); line-height: 1; margin-bottom: 5px; }
+.metric-delta { font-size: 13px; font-weight: 600; font-family: var(--mono); }
+.delta-neutral { color: var(--ink-faint); }
+.delta-up { color: var(--green-2); }
+.delta-target { color: var(--blue-2); }
+
+/* INFO CARDS */
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.info-card.span2 { grid-column: 1 / -1; }
+.updates-dark { background: #1a0a0b; border: none; color: #fff; border-radius: var(--radius-lg); padding: 24px 28px; box-shadow: var(--shadow-2); }
+.updates-dark .eyebrow { color: var(--dh-red); }
+.updates-hero { font-size: 24px; font-weight: 800; line-height: 1.25; margin: 6px 0 4px; color: var(--ink); }
+.updates-hero span { color: var(--dh-red); }
+.updates-sub { font-size: 14px; color: #a89090; margin-bottom: 20px; letter-spacing: .04em; }
+.updates-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: #3a2020; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+.ustat { background: #1a0a0b; padding: 16px 18px; }
+.ustat-val { font-size: 26px; font-weight: 800; font-family: var(--mono); line-height: 1; margin-bottom: 4px; }
+.ustat-val.red { color: var(--dh-red); }
+.ustat-val.green { color: #34d399; }
+.ustat-label { font-size: 13px; font-weight: 600; color: #a89090; line-height: 1.4; }
+.ustat-sub { font-size: 12px; color: #6b4a4a; margin-top: 2px; }
+.updates-breakdown { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.ubreak { background: #2a1010; border-radius: 8px; padding: 14px 16px; }
+.ubreak-val { font-size: 22px; font-weight: 800; font-family: var(--mono); color: #fff; margin-bottom: 4px; }
+.ubreak-pct { font-size: 15px; font-weight: 700; color: var(--dh-red); }
+.ubreak-name { font-size: 13px; color: #a89090; margin-top: 2px; }
+.ubreak-new { font-size: 12px; color: #6b4a4a; }
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-1); transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+.info-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.eyebrow { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--dh-red); margin-bottom: 10px; }
+.card-body { font-size: 15px; color: var(--ink-soft); line-height: 1.65; }
+.card-list { font-size: 15px; color: var(--ink-soft); line-height: 1.65; margin: 4px 0 0 0; padding-left: 16px; list-style: disc; }
+.card-list li { margin-bottom: 5px; }
+.status-row { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.sdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.sdot-green { background: var(--green); }
+.sdot-amber { background: var(--amber); }
+.sdot-blue { background: var(--blue); }
+
+/* PLATFORMS */
+.platforms-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-1); }
+.platform-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+.ptile { border-radius: var(--radius); border: 1px solid var(--border); padding: 14px 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 7px; transition: all 200ms var(--ease-out); }
+.ptile.on { background: var(--surface); box-shadow: var(--shadow-1); }
+.ptile.on:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.ptile.off { background: var(--surface-2); opacity: .35; filter: grayscale(1); }
+.ptile-logo { height: 32px; display: flex; align-items: center; justify-content: center; width: 100%; }
+.ptile-logo img { max-height: 28px; max-width: 100px; width: auto; object-fit: contain; display: block; }
+.ptile-logo svg { max-height: 24px; width: auto; }
+.ptile-name { font-size: 12px; font-weight: 600; color: var(--ink-mute); text-align: center; line-height: 1.2; }
+.ptag { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: var(--green-tint); color: var(--green-2); border: 1px solid var(--green-edge); }
+.ptag.amber { background: var(--amber-tint); color: var(--amber-2); border-color: var(--amber-edge); }
+.metric-card.highlight { border-color: var(--dh-red); background: var(--red-tint); }
+.metric-card.highlight .metric-value { color: var(--dh-red); }
+.metric-card.highlight .metric-label { color: var(--dh-red-2); }
+.ptile.partial { opacity: 1; filter: none; background: #FFF8E6; border-color: var(--amber-edge); }
+.ptile.partial .ptile-name { color: var(--amber-2); }
+.ptile-info { font-size: 11px; color: var(--amber-2); text-align: center; line-height: 1.3; margin-top: 2px; font-weight: 500; }
+
+/* RIGHT PANEL */
+.right-panel { position: sticky; top: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.panel-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-faint); }
+
+/* PHONE */
+.phone-frame { width: 320px; background: #111318; border-radius: 42px; padding: 13px; box-shadow: 0 0 0 1px rgba(255,255,255,.07) inset, 0 24px 60px rgba(0,0,0,.38), 0 8px 20px rgba(0,0,0,.22); }
+.phone-inner { background: #F7F7F8; border-radius: 30px; overflow: hidden; min-height: 620px; position: relative; display: flex; flex-direction: column; }
+.phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 110px; height: 32px; background: #111318; border-radius: 0 0 16px 16px; z-index: 10; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 7px; }
+.phone-pill { width: 80px; height: 5px; background: #222; border-radius: 3px; }
+.phone-content { padding-top: 32px; flex: 1; display: flex; flex-direction: column; background: var(--surface); }
+.app-topbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px 8px; border-bottom: 1px solid var(--border); }
+.app-back { font-size: 20px; color: var(--ink-soft); line-height: 1; }
+.app-title { font-size: 16px; font-weight: 700; color: var(--ink); flex: 1; }
+.pdp-img { height: 180px; background: linear-gradient(150deg,#F0F0F5,#E8E8F0); display: flex; align-items: center; justify-content: center; font-size: 66px; position: relative; flex-shrink: 0; }
+.stock-badge { position: absolute; top: 10px; right: 10px; background: var(--surface); border-radius: 20px; padding: 3px 9px; font-size: 12px; font-weight: 600; color: var(--green-2); border: 1px solid var(--green-edge); box-shadow: var(--shadow-1); }
+.pdp-body { padding: 13px 14px 14px; overflow-y: auto; flex: 1; }
+.pdp-brand { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-faint); margin-bottom: 3px; }
+.pdp-title { font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.25; margin-bottom: 6px; }
+.price-row { display: flex; align-items: baseline; gap: 7px; margin-bottom: 12px; }
+.price { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--ink); }
+.price-old { font-family: var(--mono); font-size: 14px; color: var(--ink-faint); text-decoration: line-through; }
+.pdp-div { height: 1px; background: var(--border); margin: 10px 0; }
+.var-section { margin-bottom: 10px; }
+.var-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-mute); margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { padding: 5px 10px; border-radius: 6px; border: 1.5px solid var(--border); background: var(--surface); font-family: var(--font); font-size: 13px; font-weight: 600; color: var(--ink-soft); cursor: pointer; transition: all 120ms; white-space: nowrap; }
+.chip.sel { background: var(--red-tint); border-color: var(--dh-red); color: var(--dh-red); }
+.atc-btn { width: 100%; padding: 12px; background: var(--dh-red); color: #fff; border: none; border-radius: var(--radius); font-family: var(--font); font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 10px; transition: background 120ms; }
+.atc-btn:hover { background: var(--dh-red-2); }
+.arabic { direction: rtl; }
+
+/* CONTROLS */
+.ctx-switcher { width: 320px; display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 12px; box-shadow: var(--shadow-1); }
+.ctx-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-mute); white-space: nowrap; }
+.ctx-select { flex: 1; font-family: var(--font); font-size: 15px; font-weight: 600; color: var(--ink); border: none; background: transparent; cursor: pointer; outline: none; }
+.pt-toggle { width: 320px; display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-1); }
+.pt-btn { flex: 1; padding: 8px 4px; border: none; background: transparent; font-family: var(--font); font-size: 13px; font-weight: 600; color: var(--ink-mute); cursor: pointer; transition: all 120ms; }
+.pt-btn.active { background: var(--red-tint); color: var(--dh-red); }
+.note-box { width: 320px; background: var(--blue-tint); border: 1px solid var(--blue-edge); border-radius: var(--radius); padding: 10px 13px; font-size: 13px; color: var(--blue-2); font-weight: 500; line-height: 1.55; }
+
+.footer { text-align: center; font-size: 12px; color: var(--ink-faint); padding: 20px 32px 28px; border-top: 1px solid var(--border); margin-top: 4px; background: var(--surface); }
+
+/* ATTR TABLE */
+.attr-td { padding: 6px 8px; border: 1px solid var(--border); text-align: center; vertical-align: middle; }
+.attr-td.label { text-align: left; font-weight: 600; color: var(--ink-soft); white-space: nowrap; padding-left: 10px; }
+.attr-td.new-col { background: #F0F6FF; }
+.check { color: var(--green-2); font-size: 16px; }
+.dash { color: var(--ink-faint); }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <img src="logos/dh-logo.png" alt="Delivery Hero" style="height:22px;width:auto;">
+    <div class="hdr-div"></div>
+    <div>
+      <div class="hdr-title">Variant Grouping — Roadmap Overview</div>
+      <div class="hdr-sub">Q-Commerce Content &amp; Enrichment &middot; Product Strategy</div>
+    </div>
+  </div>
+  <div class="confidential">Proprietary &amp; Confidential</div>
+</header>
+
+<div class="stage-bar">
+  <span class="bar-label">Roadmap stage</span>
+  <div class="toggle-pill">
+    <button class="toggle-btn active" id="btn-now" onclick="setStage('now')">Now</button>
+    <button class="toggle-btn" id="btn-m1" onclick="setStage('m1')">Mid M1</button>
+    <button class="toggle-btn" id="btn-q3" onclick="setStage('q3')">Later (Q3)</button>
+    <button class="toggle-btn" id="btn-vision" onclick="setStage('vision')" style="border-left:1px solid var(--border);margin-left:4px;padding-left:20px;">Long-term vision</button>
+  </div>
+</div>
+
+<div class="workspace">
+  <div class="left-panel">
+
+    <div class="metrics-row">
+      <div class="metric-card" id="mc0">
+        <div class="metric-label">Platforms live</div>
+        <div class="metric-value" id="mv0"></div>
+        <div class="metric-delta" id="md0"></div>
+      </div>
+      <div class="metric-card" id="mc1">
+        <div class="metric-label">Product types</div>
+        <div class="metric-value" id="mv1"></div>
+        <div class="metric-delta" id="md1"></div>
+      </div>
+      <div class="metric-card" id="mc2">
+        <div class="metric-label">Variant attributes</div>
+        <div class="metric-value" id="mv2"></div>
+        <div class="metric-delta" id="md2"></div>
+      </div>
+      <div class="metric-card" id="mc3">
+        <div class="metric-label">Self-service access</div>
+        <div class="metric-value" id="mv3"></div>
+        <div class="metric-delta" id="md3"></div>
+      </div>
+    </div>
+
+    <div id="attr-table-wrap" style="display:none;">
+      <div class="platforms-card">
+        <div class="eyebrow" style="margin-bottom:14px;">Attribute coverage by product type</div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size: 13px;font-family:var(--font);">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:7px 10px;background:var(--surface-3);border:1px solid var(--border);font-weight:700;color:var(--ink-mute);white-space:nowrap;min-width:160px;">Product type</th>
+                <th style="padding:7px 6px;background:var(--surface-3);border:1px solid var(--border);font-weight:700;color:var(--ink-mute);white-space:nowrap;">Net size</th>
+                <th style="padding:7px 6px;background:var(--surface-3);border:1px solid var(--border);font-weight:700;color:var(--ink-mute);">Flavour</th>
+                <th style="padding:7px 6px;background:var(--surface-3);border:1px solid var(--border);font-weight:700;color:var(--ink-mute);">Colour</th>
+                <th style="padding:7px 6px;background:var(--surface-3);border:1px solid var(--border);font-weight:700;color:var(--ink-mute);">Fat type</th>
+                <th style="padding:7px 6px;background:var(--surface-3);border:1px solid var(--border);font-weight:700;color:var(--ink-mute);">Scent</th>
+                <th style="padding:7px 6px;background:var(--surface-3);border:1px solid var(--border);font-weight:700;color:var(--ink-mute);">Strength</th>
+                <th style="padding:7px 6px;background:var(--surface-3);border:1px solid var(--border);font-weight:700;color:var(--ink-mute);white-space:nowrap;">Item size</th>
+                <th style="padding:7px 6px;background:var(--surface-3);border:1px solid var(--border);font-weight:700;color:var(--ink-mute);white-space:nowrap;">Country of origin</th>
+                <th style="padding:7px 6px;background:var(--surface-3);border:1px solid var(--border);font-weight:700;color:var(--ink-mute);white-space:nowrap;">Lens power</th>
+                <th style="padding:7px 6px;background:var(--surface-3);border:1px solid var(--border);font-weight:700;color:var(--ink-mute);white-space:nowrap;">Age group</th>
+                <th style="padding:7px 6px;background:var(--surface-3);border:1px solid var(--border);font-weight:700;color:var(--ink-mute);white-space:nowrap;">Storage</th>
+              </tr>
+            </thead>
+            <tbody id="attr-tbody"></tbody>
+          </table>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:16px;font-size: 13px;color:var(--ink-mute);">
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span style="color:var(--green-2);font-size: 15px;">&#10003;</span> Supported in M1</span>
+            <span style="display:inline-flex;align-items:center;gap:4px;">—<span>Not applicable</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card"><div class="eyebrow">Expected / Planned Status</div><div id="c-status"></div></div>
+      <div class="info-card"><div class="eyebrow">Expected outcome</div><div class="card-body" id="c-outcome"></div></div>
+      <div class="info-card span2 updates-dark" id="c-updates-card"><div class="eyebrow">Updates</div><div id="c-updates"></div></div>
+    </div>
+
+    <div class="platforms-card">
+      <div class="eyebrow" style="margin-bottom:14px;">Enabled platforms</div>
+      <div class="platform-grid" id="pgrid"></div>
+    </div>
+
+  </div>
+
+  <div class="right-panel">
+    <div class="panel-label" id="panel-label">Consumer view &mdash; product detail page</div>
+
+    <div class="ctx-switcher" id="ctx-sw" style="display:none;">
+      <span class="ctx-label">Platform context</span>
+      <select class="ctx-select" id="ctx-sel" onchange="onCtxChange()">
+        <option value="default">Global (default)</option>
+        <option value="hungerstation">HungerStation (Arabic)</option>
+        <option value="pedidosya">Pedidos Ya</option>
+        <option value="talabat">Talabat</option>
+      </select>
+    </div>
+
+    <div class="pt-toggle" id="pt-tog" style="display:none;">
+      <button class="pt-btn active" id="pt-food" onclick="setPT('food')">&#x1F964; Packaged Food</button>
+      <button class="pt-btn" id="pt-health" onclick="setPT('health')">&#x1F9F4; Health &amp; Beauty</button>
+    </div>
+
+    <div class="phone-frame">
+      <div class="phone-inner">
+        <div class="phone-notch"><div class="phone-pill"></div></div>
+        <div class="phone-content">
+          <div class="app-topbar">
+            <div class="app-back">&#8592;</div>
+            <div class="app-title" id="ph-store">Pandamart</div>
+            <div style="font-size: 20px;color:var(--ink-soft);">&#x2764;</div>
+          </div>
+          <div class="pdp-img" id="ph-img-wrap">
+            <span id="ph-emoji">&#x1F36A;</span>
+            <img id="ph-img" src="" alt="" style="display:none;max-height:160px;max-width:100%;object-fit:contain;">
+            <div class="stock-badge">In stock</div>
+          </div>
+          <div class="pdp-body" id="ph-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box" id="note-box" style="display:none;"></div>
+  </div>
+</div>
+
+<footer class="footer">Delivery Hero SE &middot; Q-Commerce Content &amp; Enrichment &middot; Proprietary &amp; Confidential</footer>
+
+<script>
+var stage = 'now';
+var pt = 'food';
+var ctx = 'default';
+var chipSel = {};
+
+var PLATFORMS = [
+  { id: 'hungerstation', name: 'HungerStation', logo: 'logos/hungerstation-logo.png', tag: 'MENA' },
+  { id: 'pedidosya',     name: 'Pedidos Ya',    logo: 'logos/pedidosya-logo.png',     tag: 'LatAm' },
+  { id: 'foodpanda',     name: 'Foodpanda APAC',logo: 'logos/foodpanda.svg',          tag: 'APAC', svg: true },
+  { id: 'talabat',       name: 'Talabat',       logo: 'logos/talabat-logo.png',       tag: 'MENA', amber: true },
+  { id: 'efood',         name: 'eFood',         logo: 'logos/efood-logo.png',         tag: 'EU' },
+  { id: 'glovo',         name: 'Glovo',         logo: 'logos/glovo-logo.png',         tag: 'EU' },
+  { id: 'foodora',       name: 'Foodora',       logo: 'logos/foodora-logo.png',       tag: 'EU' },
+  { id: 'yemeksepeti',   name: 'Yemeksepeti',   logo: 'logos/yemeksepeti-logo.png',   tag: 'TR', amber: true }
+];
+
+var ACTIVE = {
+  now:    ['hungerstation','pedidosya','foodpanda'],
+  m1:     ['hungerstation','pedidosya','foodpanda','foodora','efood','glovo','talabat'],
+  q3:     ['hungerstation','pedidosya','foodpanda','foodora','efood','glovo','talabat','yemeksepeti'],
+  vision: ['hungerstation','pedidosya','foodpanda','foodora','efood','glovo','talabat','yemeksepeti']
+};
+
+var CARDS = {
+  now: {
+    metrics: [
+      ['3', 'Pilot phase', 'delta-neutral'],
+      ['2', 'Packaged Food & Beverages, Packaged Non-Food', 'delta-neutral'],
+      ['2', 'Flavor + size', 'delta-neutral'],
+      ['—', 'Target: end of week 29', 'delta-target']
+    ],
+    status: '<div class="status-row"><span class="sdot sdot-amber"></span><span style="color:var(--amber-2)">Pilot — limited scope</span></div><ul class="card-list"><li>Expanding product type and attribute coverage to all is <strong>in progress</strong>.</li><li>Internal evaluations and model output labeling are complete.</li><li>Platform evaluations (HungerStation, Pedidos Ya, Foodpanda) will follow.</li><li>Post-moderation approach adopted — development will not be blocked while reviews are pending.</li></ul>',
+    updates: '<div class="updates-hero">Variant groups <span>scaled 164%</span> in one month.</div><div class="updates-sub">AUTO-GROUPING LAUNCH &nbsp;&middot;&nbsp; JUNE 2026 &nbsp;&nbsp; Foodpanda &middot; HungerStation &middot; PedidosYa</div><div class="updates-stats"><div class="ustat"><div class="ustat-val">31,737</div><div class="ustat-label">Groups before June 2026</div><div class="ustat-sub">Baseline across 3 platforms</div></div><div class="ustat"><div class="ustat-val red">+52,038</div><div class="ustat-label">New groups created</div><div class="ustat-sub">Model run — June 2026</div></div><div class="ustat"><div class="ustat-val">83,775</div><div class="ustat-label">Total groups today</div><div class="ustat-sub">Combined across platforms</div></div><div class="ustat"><div class="ustat-val green">99%</div><div class="ustat-label">Groups in good shape</div><div class="ustat-sub">Of 2,392 reviewed</div></div></div><div class="updates-breakdown"><div class="ubreak"><div class="ubreak-val">17,672</div><div class="ubreak-pct">+1,246%</div><div class="ubreak-name">HungerStation</div><div class="ubreak-new">New groups — June 2026</div></div><div class="ubreak"><div class="ubreak-val">15,954</div><div class="ubreak-pct">+1,152%</div><div class="ubreak-name">PedidosYa</div><div class="ubreak-new">New groups — June 2026</div></div><div class="ubreak"><div class="ubreak-val">18,412</div><div class="ubreak-pct">+64%</div><div class="ubreak-name">Foodpanda APAC</div><div class="ubreak-new">New groups — June 2026</div></div></div>',
+    outcome: '<ul class="card-list"><li>Q2 iGMV target: <strong>€1.3M</strong>.</li><li>HungerStation alone has generated <strong>€700K</strong> iGMV — the remaining gap is due to a reporting bug on Pedidos Ya and Foodpanda that returns €0. The underlying grouping is working; revenue will be attributed once the report is fixed.</li><li>Baseline proven: flavor and size grouping works end-to-end across pilot platforms on packaged food and non-food.</li></ul>',
+    logic: 'Groups by <strong>flavor</strong> and <strong>net size</strong>. Packaged Food &amp; Beverages and Packaged Non-Food only. Manual review gate before any group goes live.'
+  },
+  m1: {
+    metrics: [
+      ['7', '↑ from 3', 'delta-up'],
+      ['All', 'All product types in PIM', 'delta-up'],
+      ['All', 'All PIM variant attributes', 'delta-up'],
+      ['Live', 'PIM self-service', 'delta-up']
+    ],
+    status: '<div class="status-row"><span class="sdot sdot-blue"></span><span style="color:var(--blue-2)">Expansion active</span></div><ul class="card-list"><li>All product types and all attributes defined in PIM as variant attributes are in scope.</li><li>Grouping runs against the entire assortment — not only submitted files.</li><li>Every newly created product is automatically checked — it either joins an existing group or triggers a new one. No grouping opportunity is missed.</li></ul>',
+    updates: '<ul class="card-list"><li>Self-service tool in PIM is enabled for platforms to submit products for grouping.</li><li>Regroupings, existing group splits, and group merges will take place as the engine processes the full assortment.</li><li>Every newly created product is automatically checked — it either joins an existing group or triggers a new one. No grouping opportunity is missed.</li></ul>',
+    outcome: '<ul class="card-list"><li>Expected iGMV will be assessed once the reporting dashboard is fixed.</li><li>Health and Beauty coverage and high-impact revenue products will be the primary strategy recommended to platforms for prioritisation.</li></ul>',
+    logic: 'Groups by <strong>brand, master category, and product type</strong>. Continuously scans new PIM products — if they fit an existing group they are added; if not, a new group is provisioned. Auto-fills defaults ("Original", "Classic") for missing required values. Manual gate only for fields that cannot be auto-filled.'
+  },
+  q3: {
+    metrics: [
+      ['8', 'All markets', 'delta-up'],
+      ['All', 'All product types', 'delta-up'],
+      ['All + new', 'Any platform-defined attribute', 'delta-up'],
+      ['Live', 'PIM self-service', 'delta-up']
+    ],
+    status: '<div class="status-row"><span class="sdot sdot-green"></span><span style="color:var(--green-2)">Full platform coverage</span></div><div class="card-body">Yemeksepeti onboarded. All 8 platforms can group products across all defined product types and variant attributes. Self-service remains the entry point for all grouping requests.</div>',
+    updates: '<ul class="card-list"><li>Every platform can submit products for grouping across any product type and any defined variant attribute. Grouping quality is monitored continuously via analytics and fed back into the model.</li><li>Yemeksepeti is also supported — all 8 platforms fully onboarded.</li><li>Default values such as <em>original</em>, <em>plain</em>, and <em>classic</em> can be assigned to products missing required values that would otherwise prevent them from joining a group. The criterion is defined at product type or master category level.</li><li>Any new attribute defined by platforms as a variant attribute will be automatically picked up and used by the grouping engine.</li></ul>',
+    outcome: '<ul class="card-list"><li>Primary metric: <strong>iGMV</strong>.</li><li>Expected iGMV will be assessed once the reporting dashboard is fixed — the same reporting issue affecting earlier stages applies here. Once resolved, full attribution across all platforms will be visible.</li></ul>',
+    logic: 'Groups by <strong>brand, master category, and product type</strong> across all platforms. Semantic model distinguishes similar attributes. Analytics loop measures group quality and applies learnings regularly.'
+  },
+  vision: {
+    metrics: [
+      ['8', 'All markets', 'delta-up'],
+      ['All', 'All product types', 'delta-up'],
+      ['All + detected', 'Beyond static schema', 'delta-up'],
+      ['Zero', 'No manual demand', 'delta-up']
+    ],
+    status: '<div class="status-row"><span class="sdot" style="background:var(--purple);"></span><span style="color:var(--purple)">Long-term vision</span></div><div class="card-body">Beyond Q3 target state. Any platform can group any product into variants without a specific request — the pipeline runs continuously and picks up new products automatically.</div>',
+    updates: '<ul class="card-list"><li>New products are scanned and routed into existing groups or provisioned into new ones without manual demand.</li><li>The system identifies variation patterns not covered by the static attribute schema — detects the emerging attribute, creates it, assigns values to products, and forms new groups or extends existing ones.</li><li>Estimated scope: <strong>10–15%</strong> of all groups identified. Impact to be assessed once the capability is live.</li><li>Any new variant attribute defined by platforms is automatically ingested into the pipeline — no engineering change required.</li></ul>',
+    outcome: '<ul class="card-list"><li>Primary metric: <strong>iGMV</strong>.</li><li>Expected iGMV will be assessed once the reporting dashboard is fixed and the dynamic attribute detection capability is live. Potential impact from beyond-schema grouping is estimated at 10–15% of total groups.</li></ul>',
+    logic: 'Continuous pipeline runs on a regular cadence across the full assortment. New attributes trigger a discovery pass over all eligible products. Group dimensions scale automatically as new variants are added or products are enriched.'
+  }
+};
+
+var PHONE = {
+  now: {
+    emoji: '🍪', img: 'https://upload.wikimedia.org/wikipedia/commons/e/ea/Oreo_biscuits_%28transparent_background%29.png',
+    store: 'Pandamart', brand: 'Oreo', title: 'Sandwich Cookies',
+    price: '€2.49', priceOld: '€2.99',
+    variants: [
+      { label: 'Net size', chips: ['120g','240g','480g'], selected: '240g' },
+      { label: 'Flavour', chips: ['Original','Double Stuf','Chocolate Cream'], selected: 'Original' }
+    ]
+  },
+  m1_food_default: {
+    emoji: '🥤', img: 'https://upload.wikimedia.org/wikipedia/commons/e/e8/15-09-26-RalfR-WLC-0098_-_Coca-Cola_glass_bottle_%28Germany%29.jpg',
+    store: 'Pandamart', brand: 'Coca-Cola', title: 'Classic Sparkling Drink',
+    price: '€1.29',
+    variants: [
+      { label: 'Net size', chips: ['330ml','500ml','1L'], selected: '500ml' },
+      { label: 'Flavour', chips: ['Classic','Zero Sugar','Cherry'], selected: 'Classic' }
+    ]
+  },
+  m1_food_hungerstation: {
+    emoji: '🥤', img: 'https://upload.wikimedia.org/wikipedia/commons/e/e8/15-09-26-RalfR-WLC-0098_-_Coca-Cola_glass_bottle_%28Germany%29.jpg',
+    store: 'HungerStation Mart', brand: 'كوكا كولا',
+    title: 'مشروب غازي كلاسيكي',
+    price: '٣٫٩٩ ر.س', arabic: true,
+    variants: [
+      { label: 'الحجم الصافي', chips: ['٣٣٠مل','٥٠٠مل','١ لتر'], selected: '٥٠٠مل' },
+      { label: 'النكهة', chips: ['كلاسيك','بدون سكر','كرز'], selected: 'كلاسيك' }
+    ]
+  },
+  m1_food_pedidosya: {
+    emoji: '🧀', img: 'https://upload.wikimedia.org/wikipedia/commons/5/51/Mozzarella_cheese_%281%29.jpg',
+    store: 'PedidosYa Market', brand: 'La Serenísima', title: 'Mozzarella Cheese',
+    price: 'ARS 890',
+    variants: [
+      { label: 'Net weight', chips: ['200g','400g','800g'], selected: '200g' },
+      { label: 'Fat type', chips: ['Full fat','Low fat','Light'], selected: 'Full fat' }
+    ]
+  },
+  m1_food_talabat: {
+    emoji: '🥛', img: 'https://upload.wikimedia.org/wikipedia/commons/6/6c/Arla_Ko_Mellanmj%C3%B6lk_1L.jpg',
+    store: 'Talabat Mart', brand: 'Almarai', title: 'Fresh Full Cream Milk',
+    price: 'AED 6.50',
+    variants: [
+      { label: 'Net size', chips: ['500ml','1L','2L'], selected: '1L' },
+      { label: 'Fat type', chips: ['Full cream','Low fat','Skimmed'], selected: 'Full cream' }
+    ]
+  },
+  m1_health: {
+    emoji: '🧴', img: 'https://upload.wikimedia.org/wikipedia/commons/d/da/E45_cream_bottle.png',
+    store: 'Pandamart', brand: 'Neutrogena', title: 'Hydro Boost Water Gel',
+    price: '€14.99', priceOld: '€17.99',
+    variants: [
+      { label: 'Net size', chips: ['50ml','100ml','250ml'], selected: '50ml' },
+      { label: 'Scent', chips: ['Fragrance-free','Soothing lavender','Fresh citrus'], selected: 'Fragrance-free' }
+    ]
+  },
+  q3: {
+    emoji: '🧴', img: 'https://upload.wikimedia.org/wikipedia/commons/c/c2/Nivea_Lotion.jpg',
+    store: 'Pandamart', brand: 'Eucerin', title: 'Daily Moisture Lotion',
+    price: '€16.99', priceOld: '€19.99',
+    variants: [
+      { label: 'Net size', chips: ['150ml','400ml','500ml'], selected: '400ml' },
+      { label: 'Scent', chips: ['Fragrance-free','Light fresh'], selected: 'Fragrance-free' },
+      { label: 'Skin type', chips: ['Normal','Dry','Sensitive'], selected: 'Normal', isNew: true }
+    ]
+  },
+  vision: {
+    emoji: '✨', img: 'https://upload.wikimedia.org/wikipedia/commons/c/c2/Nivea_Lotion.jpg',
+    store: 'Pandamart', brand: 'Nivea', title: 'Q10 Anti-Age Body Lotion',
+    price: '€8.99',
+    variants: [
+      { label: 'Net size', chips: ['200ml','400ml'], selected: '400ml' },
+      { label: 'Scent', chips: ['Fragrance-free','Fresh'], selected: 'Fresh' },
+      { label: 'Occasion', chips: ['Daily use','Post-workout','Travel'], selected: 'Daily use', isNew: true }
+    ],
+    note: 'Occasion detected automatically — not in the static schema. The pipeline identified recurring variation patterns across the assortment, created the attribute, assigned values to products, and extended existing groups.'
+  }
+};
+
+var NOTES = {
+  m1_food_hungerstation: 'All variant names and group titles automatically translated into Arabic — content team handles permanent translations; LLM fallback covers gaps until then.',
+  m1_food_pedidosya: 'Fat type is a required attribute for packaged food on Pedidos Ya. Dataforge enriches this automatically; LLM backup ensures no empty values reach the shelf.',
+  m1_food_talabat: 'Talabat combined attribute field is parsed and split into individual chips. Only clean, structured values are shown — the rest is silently filtered.',
+  m1_food_default: 'Platform context set to global default. Use the switcher above to preview market-specific rules.',
+  q3: 'All 8 platforms are fully onboarded. Skin type is a newly supported attribute — shown here with a NEW badge. The engine distinguishes closely related attributes like Scent and Flavor — no cross-contamination between dimensions.'
+};
+
+// col order: Net size, Flavour, Colour, Fat type, Scent, Strength, Item size, Country of origin, Lens power, Age group, Storage
+var ATTR_ROWS = [
+  { type: 'Packaged Food & Beverages',   cols: [1,1,1,1,0,0,1,0,0,0,0] },
+  { type: 'Packaged Non-Food',           cols: [1,1,1,0,1,1,1,0,0,1,0] },
+  { type: 'UltraFresh / Loose Food',     cols: [0,0,0,0,0,0,1,1,0,0,0] },
+  { type: 'Smoking / Tobacco',           cols: [1,1,1,0,0,0,0,0,0,0,0] },
+  { type: 'Pharma',                      cols: [1,1,0,0,0,1,0,0,0,0,0] },
+  { type: 'Electronics',                 cols: [1,0,1,0,0,0,0,0,0,0,1] },
+  { type: 'General Merchandise',         cols: [1,0,1,0,0,0,0,0,1,0,0] }
+];
+
+function renderAttrTable() {
+  var tbody = document.getElementById('attr-tbody');
+  var html = '';
+  for (var r = 0; r < ATTR_ROWS.length; r++) {
+    var row = ATTR_ROWS[r];
+    var bg = r % 2 === 0 ? '' : 'background:var(--surface-2);';
+    html += '<tr style="' + bg + '">';
+    html += '<td class="attr-td label">' + row.type + '</td>';
+    for (var c = 0; c < row.cols.length; c++) {
+      if (row.cols[c]) {
+        html += '<td class="attr-td"><span class="check">&#10003;</span></td>';
+      } else {
+        html += '<td class="attr-td dash">—</td>';
+      }
+    }
+    html += '</tr>';
+  }
+  tbody.innerHTML = html;
+}
+
+function phoneKey() {
+  if (stage === 'now') return 'now';
+  if (stage === 'q3') return 'q3';
+  if (stage === 'vision') return 'vision';
+  if (pt === 'health') return 'm1_health';
+  return 'm1_food_' + ctx;
+}
+
+function setStage(s) {
+  stage = s;
+  pt = 'food';
+  ctx = 'default';
+  chipSel = {};
+  document.querySelectorAll('.toggle-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('btn-' + s).classList.add('active');
+  var ctxEl = document.getElementById('ctx-sel');
+  if (ctxEl) ctxEl.value = 'default';
+  var ptFood = document.getElementById('pt-food');
+  var ptHealth = document.getElementById('pt-health');
+  if (ptFood) { ptFood.classList.add('active'); }
+  if (ptHealth) { ptHealth.classList.remove('active'); }
+  render();
+}
+
+function setPT(t) {
+  pt = t;
+  chipSel = {};
+  document.getElementById('pt-food').classList.toggle('active', t === 'food');
+  document.getElementById('pt-health').classList.toggle('active', t === 'health');
+  renderPhone();
+}
+
+function onCtxChange() {
+  ctx = document.getElementById('ctx-sel').value;
+  chipSel = {};
+  renderPhone();
+}
+
+function pickChip(label, chip) {
+  chipSel[label] = chip;
+  renderPhone();
+}
+
+function renderMetrics() {
+  var d = CARDS[stage];
+  for (var i = 0; i < 4; i++) {
+    document.getElementById('mv' + i).textContent = d.metrics[i][0];
+    var el = document.getElementById('md' + i);
+    el.textContent = d.metrics[i][1];
+    el.className = 'metric-delta ' + d.metrics[i][2];
+    var mc = document.getElementById('mc' + i);
+    var shouldHighlight = stage === 'm1' || (stage === 'q3' && (i === 0 || i === 2)) || (stage === 'vision' && i === 2);
+    if (shouldHighlight) {
+      mc.classList.add('highlight');
+    } else {
+      mc.classList.remove('highlight');
+    }
+  }
+  document.getElementById('c-status').innerHTML = d.status;
+  document.getElementById('c-updates').innerHTML = d.updates;
+  document.getElementById('c-outcome').innerHTML = d.outcome;
+  var updCard = document.getElementById('c-updates-card');
+  if (stage === 'now') {
+    updCard.className = 'info-card span2 updates-dark';
+  } else {
+    updCard.className = 'info-card span2';
+  }
+}
+
+function renderPlatforms() {
+  var act = ACTIVE[stage];
+  var html = '';
+  for (var i = 0; i < PLATFORMS.length; i++) {
+    var p = PLATFORMS[i];
+    var on = act.indexOf(p.id) !== -1;
+    var isPartial = stage === 'm1' && p.id === 'talabat';
+    var bgStyle = p.bg ? 'background:' + p.bg + ';border-radius:6px;padding:4px 8px;' : '';
+    var logoEl = p.svg
+      ? '<img src="' + p.logo + '" alt="' + p.name + '" style="max-height:26px;max-width:100px;width:auto;object-fit:contain;">'
+      : '<img src="' + p.logo + '" alt="' + p.name + '" style="max-height:28px;max-width:100px;width:auto;object-fit:contain;">';
+    var tileClass = isPartial ? 'ptile partial' : (on ? 'ptile on' : 'ptile off');
+    var tagEl = (on && !isPartial) ? '<div class="ptag' + (p.amber ? ' amber' : '') + '">' + p.tag + '</div>' : '';
+    if (isPartial) {
+      tagEl = '<div class="ptag amber">Partial</div>';
+    }
+    html += '<div class="' + tileClass + '">';
+    html += '<div class="ptile-logo"><div style="' + bgStyle + '">' + logoEl + '</div></div>';
+    html += '<div class="ptile-name">' + p.name + '</div>';
+    html += tagEl;
+    if (isPartial) {
+      html += '<div class="ptile-info">variation_food_beverages needed<br>Full coverage in Q3</div>';
+    }
+    html += '</div>';
+  }
+  document.getElementById('pgrid').innerHTML = html;
+}
+
+function renderPhone() {
+  var key = phoneKey();
+  var pd = PHONE[key];
+  if (!pd) return;
+
+  document.getElementById('ph-store').textContent = pd.store;
+  var emojiEl = document.getElementById('ph-emoji');
+  var imgEl = document.getElementById('ph-img');
+  if (pd.img) {
+    emojiEl.style.display = 'none';
+    imgEl.src = pd.img;
+    imgEl.alt = pd.title || '';
+    imgEl.style.display = 'block';
+  } else {
+    emojiEl.textContent = pd.emoji;
+    emojiEl.style.display = '';
+    imgEl.style.display = 'none';
+  }
+
+  var h = '';
+  if (pd.arabic) h += '<div class="arabic">';
+  h += '<div class="pdp-brand">' + pd.brand + '</div>';
+  h += '<div class="pdp-title">' + pd.title + '</div>';
+  h += '<div class="price-row"><span class="price">' + pd.price + '</span>';
+  if (pd.priceOld) h += '<span class="price-old">' + pd.priceOld + '</span>';
+  h += '</div><div class="pdp-div"></div>';
+
+  for (var i = 0; i < pd.variants.length; i++) {
+    var v = pd.variants[i];
+    var sel = chipSel[v.label] || v.selected;
+    var newBadge = v.isNew ? '<span style="font-size: 11px;font-weight:700;background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:middle;letter-spacing:.04em;">NEW</span>' : '';
+    var labelStyle = v.isNew ? 'color:var(--blue-2);' : '';
+    h += '<div class="var-section"><div class="var-label" style="' + labelStyle + '">' + v.label + newBadge + '</div><div class="chips">';
+    for (var j = 0; j < v.chips.length; j++) {
+      var c = v.chips[j];
+      var active = c === sel ? ' sel' : '';
+      h += '<div class="chip' + active + '" onclick="pickChip(\'' + v.label.replace(/'/g, "\\'") + '\',\'' + c.replace(/'/g, "\\'") + '\')">' + c + '</div>';
+    }
+    h += '</div></div>';
+  }
+
+  h += '<button class="atc-btn">Add to cart</button>';
+  if (pd.arabic) h += '</div>';
+  document.getElementById('ph-body').innerHTML = h;
+
+  var nb = document.getElementById('note-box');
+  var note = null;
+  if (stage === 'vision') { note = pd.note || null; }
+  else if (stage !== 'now') { note = NOTES[key] || null; }
+  if (note) { nb.textContent = note; nb.style.display = 'block'; }
+  else { nb.style.display = 'none'; }
+}
+
+function renderControls() {
+  var isM1 = stage === 'm1';
+  document.getElementById('ctx-sw').style.display = isM1 ? 'flex' : 'none';
+  document.getElementById('pt-tog').style.display = isM1 ? 'flex' : 'none';
+  var attrWrap = document.getElementById('attr-table-wrap');
+  attrWrap.style.display = isM1 ? 'block' : 'none';
+  if (isM1) renderAttrTable();
+  // vision tab: tint the panel label purple
+  var lbl = document.getElementById('panel-label');
+  if (lbl) lbl.style.color = stage === 'vision' ? 'var(--purple)' : '';
+}
+
+function render() {
+  renderMetrics();
+  renderPlatforms();
+  renderControls();
+  renderPhone();
+}
+
+render();
+</script>
+</body>
+</html>
